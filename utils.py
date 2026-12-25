@@ -1,7 +1,10 @@
 import ollama
 
 def build_prompt(user_question, retrieved_chunks):
-    prompt = "Answer the user's question using ONLY the provided context below and if there are multiple answers, show all \n\nContext:\n---\n"
+    prompt = ("Answer the user's question using ONLY the context below. "
+          "If there are multiple answers, show all. "
+          "If the answer isn't in the context, say \"I don't know.\"\n\nContext:\n---\n")
+    
     for chunk in retrieved_chunks:
         prompt += f"{chunk}\n---\n"
     prompt += f"\nUser Question: {user_question}\n"

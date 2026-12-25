@@ -25,7 +25,7 @@ class DataHandler:
             self.collection.upsert(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
             print(f"Stored {len(ids)} chunks in ChromaDB.")
 
-    def retrieve(self, query, top_k=3):
+    def retrieve(self, query, top_k=5):
         query_emb = self.embedding_model.encode(query).tolist()
         results = self.collection.query(query_embeddings=[query_emb], n_results=top_k)
         if not results["documents"] or not results["metadatas"]:

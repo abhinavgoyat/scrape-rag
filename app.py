@@ -37,11 +37,6 @@ if prompt := st.chat_input("Ask a question..."):
         with st.spinner("Searching..."):
             docs, metas = handler.retrieve(prompt)
             final_prompt = build_prompt(prompt, docs)
-            
-            print("USER QUESTION:", prompt)
-            print("RETRIEVED DOCUMENTS:", docs)
-            print("FINAL PROMPT:", final_prompt)
-
 
             response = get_ollama_response(final_prompt, metas)
             st.markdown(response)
