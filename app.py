@@ -14,13 +14,19 @@ def load_db():
 handler=load_db()
 handler.check_database()
 
+def show_docs(docs):
+    with st.expander("Retrieved quotes"):
+        for doc in docs:
+            st.text(doc)
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
-        
+        if "docs" in msg:
+            show_docs(msg["docs"])
 # Handle new user input
 if prompt := st.chat_input("Ask a question..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -39,7 +45,7 @@ if prompt := st.chat_input("Ask a question..."):
 
             response = get_ollama_response(final_prompt, metas)
             st.markdown(response)
-            
-    st.session_state.messages.append({"role": "assistant", "content": response})
+            show_docs(docs)
+    st.session_state.messages.append({"role": "assistant", "content": response,"docs":docs})
 
 

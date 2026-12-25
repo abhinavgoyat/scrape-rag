@@ -52,6 +52,6 @@ This scrapes the page, builds the database and opens the chat app. Try asking: *
 
 ## Limitations
 
-- Scrapes a single page (10 quotes).
+- Scrapes one site (all 10 pages, 100 quotes).
 - Retrieves only the 3 closest chunks, so answers to "list everything" questions can be incomplete.
 - Each question is answered on its own, without earlier chat messages as context.
